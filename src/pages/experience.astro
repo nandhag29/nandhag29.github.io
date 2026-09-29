@@ -1,0 +1,76 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ExperienceEntry from "../components/ExperienceEntry.astro";
+
+interface Experience {
+    position: string;
+    company: string;
+    company_url: string;
+    date: string;
+    description: string;
+    tech_stack: string[];
+}
+
+const experiences: Experience[] = [
+    // Add roles to the top of this list — newest first.
+    // {
+    //     position: "Software Engineering Intern",
+    //     company: "Some Company",
+    //     company_url: "https://example.com/",
+    //     date: "May 2025 -- August 2025",
+    //     description: "What you worked on.",
+    //     tech_stack: ["Python", "SQL"],
+    // },
+];
+---
+
+<Layout title="Nandha Gopikannan | Experience">
+
+    <h1 class="text-xl mt-8 mb-4">Experience</h1>
+    {experiences.map(exp => (
+        <ExperienceEntry {...exp} />
+    ))}
+    {experiences.length === 0 && (
+        <p>Check back soon!</p>
+    )}
+
+    <h1 class="text-xl mt-10 mb-4">Education</h1>
+    <p>
+        B.S. Honors Computer Science, B.S. Mathematics, B.S. Statistics at Indiana University Bloomington.
+        May 2026
+    </p>
+
+    <p>Relevant Coursework:</p>
+    <!-- Add your courses below, one per line, prefixed with "+ " -->
+    <p>+ </p>
+
+    <p>Activities: <!-- e.g. clubs, research, volunteering --></p>
+
+    <h2 class="text-xl mt-10 mb-4">Projects</h2>
+
+    <p class="my-4">Check back soon! In the meantime, you can browse my <a target="_blank" rel="noopener noreferrer" href="https://github.com/nandhag29">github.</a></p>
+
+    <!--
+    Add a project by copying this block. Each one pairs a .text-box with a
+    .stack listing the tech used.
+
+    <div class="flex mb-4">
+        <div class="text-box">
+            <h2 class="text-xl">Project Name</h2>
+            <p>
+                What it does. <a href="https://github.com/nandhag29/project" target="_blank">repo</a>
+            </p>
+        </div>
+        <div class="stack">
+            <h2 class="text-xl">Stack</h2>
+            <ul>
+                <li><p>Python</p></li>
+            </ul>
+        </div>
+    </div>
+    -->
+
+    <div class="text-right my-12 header">
+        <a href="/">back to top &#x2191;</a>
+    </div>
+</Layout>

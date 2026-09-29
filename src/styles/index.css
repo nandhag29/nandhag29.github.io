@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* Akt — https://fonts.google.com/specimen/Akt
+   Variable font, weight axis 100-900. Self-hosted; see public/font/OFL.txt */
+@font-face {
+    font-family: "Akt";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/font/Akt-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+        U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+        U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Akt";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/font/Akt-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+        U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+        U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+* {
+    font-family: "Akt", system-ui, sans-serif;
+}
+
+/* Base size. rem-based Tailwind text and spacing utilities resolve against
+   this, so this one number scales the whole design. Browser default is 16px. */
+html {
+    font-size: 17px;
+}
+
+body {
+    width: 80%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding-top: 1rem;
+}
+p {
+    color: var(--p-color);
+}
+p a {
+    color: var(--pa-color);
+}
+h1 {
+    color: var(--h2-color);
+}
+h2 {
+    color: var(--h2-color);
+}
+img {
+    border-radius: 5px;
+}
+.text-gradient {
+    background-image: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 400%;
+    background-position: 0%;
+}
+.text-box {
+    width: 80%;
+    padding-top: 1rem;
+    padding-right: 3rem;
+}
+.stack {
+    width: 15%;
+    padding-top: 1rem;
+}
+.projects-text-box {
+    width: 90%;
+    min-width: 20rem;
+    border-radius: 5px;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    margin: 1rem auto;
+}
+.header {
+    color: var(--p-color);
+}
+.header a:hover {
+    color: var(--pa-color);
+}
+/* Colour-only hover. An underline here draws across the whitespace between
+   a link and the word after it, which reads as broken word spacing. */
+a {
+    transition: color 0.4s ease;
+}
+@media (max-width: 768px) {
+    /* 80% / 15% side-by-side boxes get unreadable on a phone */
+    .text-box {
+        width: 100%;
+        padding-right: 0;
+    }
+    .stack {
+        width: 100%;
+    }
+}
