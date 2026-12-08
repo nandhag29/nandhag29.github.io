@@ -37,6 +37,9 @@ import Sun from "./Sun.astro";
         cursor: pointer;
         padding: 0;
         line-height: 0;
+        /* Show one 24px icon; the other is shifted out of view. */
+        height: 24px;
+        overflow: hidden;
     }
     button:focus-visible {
         outline: 2px solid var(--pa-color);

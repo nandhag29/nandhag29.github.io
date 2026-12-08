@@ -1,0 +1,47 @@
+---
+import Layout from "../layouts/Layout.astro";
+import "../styles/index.css";
+
+/*
+ * One row per sub-page. `href` starting with "/" stays on the site;
+ * anything else opens in a new tab.
+ */
+
+interface Page {
+    emoji: string;
+    title: string;
+    note?: string;
+    href: string;
+}
+
+const pages: Page[] = [
+    { emoji: "🍜", title: "Food", note: "Places I've tried.", href: "/life/food" },
+    { emoji: "🎮", title: "Games", note: "What I've been playing.", href: "/life/games" },
+    { emoji: "⚡", title: "Pokémon", note: "Cards, games, and everything else.", href: "/life/pokemon" },
+];
+---
+
+<Layout title="Nandha Gopikannan | Life">
+    <h1 class="page-title mb-4">Life</h1>
+    <p class="mb-6">
+        I enjoy trying new food, watching IU and Dallas sports, McLaren F1, running, golfing, and gaming.
+    </p>
+
+    <ul class="rows">
+        {pages.map(page => {
+            const external = !page.href.startsWith("/");
+            return (
+                <li>
+                    <a class="row" href={page.href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                        <span class="row-emoji" aria-hidden="true">{page.emoji}</span>
+                        <span class="row-text">
+                            <span class="row-title">{page.title}</span>
+                            {page.note && <span class="row-note">{page.note}</span>}
+                        </span>
+                        <span class="row-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                </li>
+            );
+        })}
+    </ul>
+</Layout>

@@ -28,16 +28,16 @@ Requires Node.js 22.12.0 or later (Astro 7).
 
 ## Pages
 
-| Route         | File                       | Contents                                     |
-| ------------- | -------------------------- | -------------------------------------------- |
-| `/`           | `src/pages/index.astro`    | About Me — intro prose + contact             |
-| `/experience` | `src/pages/experience.astro` | Experience, Education, and Projects, stacked |
+| Route         | File                         | Contents                                  |
+| ------------- | ---------------------------- | ----------------------------------------- |
+| `/`           | `src/pages/index.astro`      | About Me — intro prose + contact          |
+| `/experience` | `src/pages/experience.astro` | Resume: experience, leadership, education, projects, skills |
+| `/blog`       | `src/pages/blog.astro`       | Posts, from the `posts` array             |
+| `/life`       | `src/pages/life.astro`       | Interests                                 |
 
-Everything except the about page lives on `/experience`, split into three
-`<h2>` sections. The header nav in `src/components/Header.astro` has a single
-`Experience` item; the about page is reached by clicking your name. Nav labels
-can be swapped for short forms on mobile via paired `hidden md:block` /
-`block md:hidden` spans.
+The header nav in `src/components/Header.astro` links Experience, Blog, and
+Life; the about page is reached by clicking your name. Nav labels can be swapped
+for short forms on mobile via paired `hidden md:block` / `block md:hidden` spans.
 
 ## Project Structure
 
@@ -54,27 +54,39 @@ can be swapped for short forms on mobile via paired `hidden md:block` /
     │   ├── Header.astro            # Name + nav + theme toggle
     │   ├── ToggleTheme.astro       # Sun/moon sliding toggle
     │   ├── Sun.astro / Moon.astro  # Toggle icons
-    │   ├── ExperienceEntry.astro   # One role: text box + stack column
+    │   ├── Entry.astro             # One role/project: text box + stack column
     │   └── ContactCard.astro       # Email + LinkedIn/GitHub icons
     ├── layouts/
     │   └── Layout.astro            # Shell, theme vars, pre-paint theme script
     ├── pages/
     │   ├── index.astro             # About Me
-    │   └── experience.astro        # Experience + Education + Projects
+    │   ├── experience.astro        # The resume
+    │   ├── blog.astro              # Blog index
+    │   └── life.astro              # Interests
     └── styles/
-        └── index.css               # Akt, 800px column, .text-box
+        └── index.css               # Akt, 800px column, .text-box, ul.bullets
 ```
 
 ## Adding content
 
-All three sections are in `src/pages/experience.astro`.
+No markup to touch anywhere — every page is driven off a data array at the top
+of its file.
 
-**An experience** — add an object to the `experiences` array, newest first. Each
-renders via `ExperienceEntry.astro`. There's a commented-out example in the array.
+**A role, project, or leadership position** — add an object to `experience`,
+`involvement`, or `projects` in `src/pages/experience.astro`. Only `title`,
+`date`, and `bullets` are required. Omit `stack` for a full-width entry with no
+sidebar, set `href` to make the title link out, `meta` for location, and `note`
+for a subtitle. `Entry.astro` renders them.
 
-**A project** — copy the commented block in the Projects section.
+**A skill group** — edit the `skills` array in the same file.
 
-**Coursework** — one `<p>+ </p>` line per course in the Education section.
+**An award** — add a string to the `awards` array.
+
+**A blog post** — add an object to the `posts` array in `src/pages/blog.astro`
+with `title` and an ISO `date` (`"2026-01-15"`, so it sorts correctly). Add
+`slug` to give it its own URL. There's a commented example.
+
+**An interest** — edit the arrays in `src/pages/life.astro`.
 
 ## Theming
 

@@ -1,0 +1,38 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import "../../styles/index.css";
+
+/*
+ * Add an entry by putting an object in this array. `note` is optional.
+ *   { name: "Card, set or game", note: "Thoughts" },
+ */
+
+interface Item {
+    name: string;
+    note?: string;
+}
+
+const items: Item[] = [];
+---
+
+<Layout title="Nandha Gopikannan | Pokémon">
+    <a class="back-link" href="/life">&larr; Life</a>
+    <h1 class="page-title mt-3 mb-6">Pokémon</h1>
+
+    {items.length === 0 ? (
+        <p class="muted">Nothing here yet - come back later!</p>
+    ) : (
+        <ul class="rows">
+            {items.map(item => (
+                <li>
+                    <div class="row">
+                        <span class="row-text">
+                            <span class="row-title">{item.name}</span>
+                            {item.note && <span class="row-note">{item.note}</span>}
+                        </span>
+                    </div>
+                </li>
+            ))}
+        </ul>
+    )}
+</Layout>
