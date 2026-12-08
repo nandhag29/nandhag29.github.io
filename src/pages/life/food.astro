@@ -1,0 +1,52 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import "../../styles/index.css";
+
+/*
+ * Add a spot by putting an object in this array. `note` and `href` are optional.
+ *   { name: "Place name", note: "City · what to order", href: "https://..." },
+ */
+
+interface Spot {
+    name: string;
+    note?: string;
+    href?: string;
+}
+
+const spots: Spot[] = [];
+---
+
+<Layout title="Nandha Gopikannan | Food">
+    <a class="back-link" href="/life">&larr; Life</a>
+    <h1 class="page-title mt-3 mb-4">Food</h1>
+    <p class="mb-6">
+        I'm a <a href="https://beliapp.co/" target="_blank" rel="noopener noreferrer">Beli</a> power user, follow me at <a href="https://beliapp.co/app/naanduh" target="_blank" rel="noopener noreferrer">@naanduh</a>!
+    </p>
+
+    {spots.length === 0 ? (
+        <p class="muted">More here soon - come back later!</p>
+    ) : (
+        <ul class="rows">
+            {spots.map(spot => (
+                <li>
+                    {spot.href ? (
+                        <a class="row" href={spot.href} target="_blank" rel="noopener noreferrer">
+                            <span class="row-text">
+                                <span class="row-title">{spot.name}</span>
+                                {spot.note && <span class="row-note">{spot.note}</span>}
+                            </span>
+                            <span class="row-arrow" aria-hidden="true">&rarr;</span>
+                        </a>
+                    ) : (
+                        <div class="row">
+                            <span class="row-text">
+                                <span class="row-title">{spot.name}</span>
+                                {spot.note && <span class="row-note">{spot.note}</span>}
+                            </span>
+                        </div>
+                    )}
+                </li>
+            ))}
+        </ul>
+    )}
+</Layout>

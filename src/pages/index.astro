@@ -1,26 +1,30 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import ContactCard from "../components/ContactCard.astro";
+import Email from "../components/Email.astro";
 import "../styles/index.css";
 ---
 
 <Layout title="Nandha Gopikannan">
-	<div class="w-full mb-7">
+	<h1 class="hello">Hello, I'm Nandha!</h1>
+	<div class="blurb">
 		<p>
-			Hello! I'm Nandha. I'm currently an Applications Engineer at Anduril Industries working on tooling, data pipelines, and applied AI workflows for supply chain applications.
+			I'm currently an Application Engineer at <strong><a href="https://www.anduril.com/">Anduril Industries</a></strong> working on tooling, data pipelines, and applied AI workflows for production applications.
 		</p>
-		<br />
 		<p>
-			I graduated from Indiana University with High Distinction in May 2026 with degrees in Computer Science, Mathematics, and Statistics.
+			I graduated from <strong>Indiana University</strong> in May 2026 with degrees in <strong>Computer Science, Mathematics, and Statistics</strong>.
 		</p>
-		<br />
 		<p>
 			I'm broadly interested in data science, operations research, machine learning, and their applications in defense, collectible markets, sports, and more.
 		</p>
-		<br />
-		<p>
-			Outside of work, I enjoy <a href="https://beliapp.co/app/naanduh">trying new food</a>, watching IU and Dallas sports, going to the beach, reading, and gaming.
-		</p>
 	</div>
-	<ContactCard />
+
+	<div class="flex flex-wrap gap-2 mt-6">
+		<a class="chip" href="/experience">Experience &rarr;</a>
+		<a class="chip" href="/blog">Blog &rarr;</a>
+		<a class="chip" href="/life">Life &rarr;</a>
+	</div>
+
+	<p class="muted mt-8">
+		Feel free to reach out at <Email />.
+	</p>
 </Layout>
