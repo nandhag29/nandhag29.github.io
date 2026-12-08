@@ -2,20 +2,6 @@
 import Layout from "../layouts/Layout.astro";
 import "../styles/index.css";
 
-/*
- * A post is one object in this array, newest first. Everything is optional
- * except `title` and `date`.
- *
- *   {
- *       title: "My first post",
- *       date: "2026-01-15",          // ISO so it sorts correctly
- *       summary: "One or two lines shown on the index.",
- *       body: "The post itself. Plain text, or HTML if you need links.",
- *   },
- *
- * Leave `body` out to write the post inline in blog/[slug].astro instead.
- */
-
 interface Post {
     slug?: string;
     title: string;
@@ -24,9 +10,7 @@ interface Post {
     body?: string;
 }
 
-const posts: Post[] = [
-    // { title: "...", date: "2026-01-15", summary: "...", body: "..." },
-];
+const posts: Post[] = [];
 
 const formatDate = (iso: string) =>
     new Date(`${iso}T00:00:00`).toLocaleDateString("en-US", {

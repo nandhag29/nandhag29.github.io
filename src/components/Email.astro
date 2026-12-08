@@ -1,17 +1,12 @@
 ---
-/*
- * Scraper-resistant email link. The address never appears in the HTML:
- * its parts are stored reversed in data attributes and assembled by a
- * script in the browser. Without JavaScript it reads "name [at] domain".
- */
 export interface Props {
     class?: string;
-    label?: string; // aria-label; when set, the slot (e.g. an icon) is shown instead of the address
+    label?: string;
 }
 
 const { class: className, label } = Astro.props;
-const user = "6202gahdnan"; // reversed
-const domain = "moc.liamg"; // reversed
+const user = "6202gahdnan";
+const domain = "moc.liamg";
 ---
 
 <a class:list={["js-email", className]} data-u={user} data-d={domain} aria-label={label} href="#">

@@ -4,12 +4,6 @@ import Entry from "../components/Entry.astro";
 import type { Props as EntryProps } from "../components/Entry.astro";
 import "../styles/index.css";
 
-/*
- * Everything on this page is data. Entries render in the order below
- * (newest first). `kind` is the filter it falls under: work, projects or
- * education. Bullets accept inline HTML, so you can drop a link inside one.
- */
-
 const entries: EntryProps[] = [
     {
         kind: "work",

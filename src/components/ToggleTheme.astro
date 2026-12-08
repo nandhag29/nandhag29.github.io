@@ -20,9 +20,7 @@ import Sun from "./Sun.astro";
             document.documentElement.dataset.theme = next;
             try {
                 localStorage.setItem('theme', next);
-            } catch {
-                // private browsing — the theme just won't persist
-            }
+            } catch {}
         });
     });
 </script>
@@ -37,7 +35,6 @@ import Sun from "./Sun.astro";
         cursor: pointer;
         padding: 0;
         line-height: 0;
-        /* Show one 24px icon; the other is shifted out of view. */
         height: 24px;
         overflow: hidden;
     }
