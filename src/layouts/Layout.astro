@@ -1,0 +1,88 @@
+---
+import "../styles/index.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+export interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content="Nandha Gopikannan — Computer Science, Mathematics, and Statistics at Indiana University. Interested in data science, operations research, and machine learning.">
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/png" href="/favicon.png" />
+		<meta name="theme-color" content="#111217" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<script is:inline>
+			(() => {
+				try {
+					const stored = localStorage.getItem('theme');
+					const theme =
+						stored ??
+						(window.matchMedia('(prefers-color-scheme: light)').matches
+							? 'light'
+							: 'dark');
+					document.documentElement.dataset.theme = theme;
+				} catch {
+					document.documentElement.dataset.theme = 'dark';
+				}
+			})();
+		</script>
+	</head>
+	<body>
+		<main>
+			<Header />
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>
+<style is:global>
+	:root {
+		--accent: 205, 221, 228;
+		--accent-gradient: linear-gradient(45deg, rgb(var(--accent)), #111217 30%, #bebebe 60%);
+		--p-color: #bebebe;
+		--pa-color: #838080;
+		--h2-color: #dadada;
+		--card-color: #45474f;
+		--toggle-button-shift: 0px;
+		--border-color: #3a3c44;
+		--muted-color: #8d8e94;
+		--chip-bg: #1d1f26;
+		--current-color: #4ade80;
+		--current-bg: rgba(74, 222, 128, 0.1);
+	}
+
+	[data-theme='light'] {
+		--accent: 54, 58, 79;
+		--accent-gradient: linear-gradient(45deg, rgb(var(--accent)), #bebebe 30%, #111217 60%);
+		--p-color: #33343e;
+		--pa-color: #5a5d66;
+		--h2-color: #181926;
+		--card-color: #c9cacf;
+		--toggle-button-shift: -24px;
+		--border-color: #d9d9dd;
+		--muted-color: #6b6d75;
+		--chip-bg: #ececee;
+		--current-color: #166534;
+		--current-bg: rgba(22, 101, 52, 0.12);
+	}
+
+	html {
+		font-family: "Akt", system-ui, sans-serif;
+		background-color: #111217;
+		scroll-behavior: smooth;
+		transition: background-color 0.25s ease;
+	}
+
+	[data-theme='light'] {
+		background-color: #f6f6f4;
+	}
+</style>

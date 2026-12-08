@@ -1,0 +1,158 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Entry from "../components/Entry.astro";
+import type { Props as EntryProps } from "../components/Entry.astro";
+import "../styles/index.css";
+
+const entries: EntryProps[] = [
+    {
+        kind: "work",
+        title: "Application Engineer",
+        org: "Anduril Industries",
+        org_url: "https://www.anduril.com/",
+        meta: "Costa Mesa, CA",
+        date: "Aug. 2026 to present",
+        note: "Production Data & Analytics",
+        stack: ["Dagster", "Palantir Foundry", "Databricks"],
+        current: true,
+    },
+    {
+        kind: "work",
+        title: "Undergraduate Vice President",
+        org: "Indiana University Statistics Club",
+        org_url: "https://www.indiana.edu/",
+        meta: "Bloomington, IN",
+        date: "Aug. 2025 to May 2026",
+    },
+    {
+        kind: "work",
+        title: "Data Engineer Intern",
+        org: "Anduril Industries",
+        org_url: "https://www.anduril.com/",
+        meta: "Costa Mesa, CA",
+        date: "May 2025 to Aug. 2025",
+        note: "Supply Chain Global Strategic Sourcing, Analytics Engineering",
+        stack: ["Flyte", "Palantir Foundry", "Teamcenter"],
+    },
+    {
+        kind: "work",
+        title: "Data Science Intern",
+        org: "United Airlines",
+        org_url: "https://www.united.com/",
+        meta: "Chicago, IL",
+        date: "May 2024 to Aug. 2024",
+        note: "Air Operations Transformative Analytics",
+        stack: ["SQL", "Apache Spark", "Power BI"],
+    },
+    {
+        kind: "projects",
+        title: "ASL EVO",
+        href: "https://aslevo.tech",
+        date: "2024",
+        stack: ["TypeScript", "React", "Next.js", "Node.js", "Tailwind CSS", "MongoDB", "Vercel"],
+    },
+    {
+        kind: "work",
+        title: "Planning Algorithm and Strategy Researcher",
+        org: "Autonomous Racing Team",
+        org_url: "https://www.indiana.edu/",
+        meta: "Bloomington, IN",
+        date: "Sept. 2023 to May 2026",
+        stack: ["ROS2", "Python", "rclpy"],
+    },
+    {
+        kind: "work",
+        title: "Undergraduate Instructor",
+        org: "Indiana University Mathematics Department",
+        org_url: "https://www.indiana.edu/",
+        meta: "Bloomington, IN",
+        date: "Aug. 2023 to May 2026",
+    },
+    {
+        kind: "work",
+        title: "Undergraduate Researcher",
+        org: "Indiana University Aerospace Systems Lab",
+        org_url: "https://www.indiana.edu/",
+        meta: "Bloomington, IN",
+        date: "Aug. 2023 to Jan. 2024",
+        note: "“Development of a Cyber Physical Unmanned Aircraft Research System,” under Dr. Or Dantsker",
+        stack: ["Python", "MATLAB", "Pandas", "NumPy", "scikit-learn", "Matplotlib", "FlightCoach"],
+    },
+    {
+        kind: "projects",
+        title: "Computational Convex Geometry and Geometric Probability",
+        meta: "Advised by Lawford Hatcher · Undergraduate Research",
+        date: "",
+        stack: ["Python", "MATLAB"],
+    },
+    {
+        kind: "education",
+        title: "Indiana University Bloomington",
+        meta: "Bloomington, IN",
+        date: "Aug. 2022 to May 2026",
+        bullets: [
+            "B.S. Computer Science (Honors), B.S. Mathematics, B.S. Statistics",
+            "Hutton Honors College · Dean’s Scholarship · Founder’s Scholar",
+            "Dean’s List — Spring ’24, Fall ’24, Spring ’25, Fall ’25, Spring ’26",
+        ],
+    },
+];
+
+const filters = ["all", "work", "projects", "education"];
+
+---
+
+<Layout title="Nandha Gopikannan | Experience">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+        <h1 class="page-title">Experience</h1>
+        <div class="flex flex-wrap items-center gap-3">
+            <div class="segmented" role="group" aria-label="Filter entries">
+                {filters.map((f, i) => (
+                    <button type="button" data-filter={f} aria-pressed={i === 0 ? "true" : "false"}>{f[0].toUpperCase() + f.slice(1)}</button>
+                ))}
+            </div>
+            <label class="current-toggle">
+                <input type="checkbox" id="only-current" />
+                Only current
+            </label>
+        </div>
+    </div>
+    <p class="muted text-sm mb-5"><span id="entry-count">{entries.length}</span> Entries</p>
+
+    <div class="flex flex-col gap-4">
+        {entries.map(entry => <Entry {...entry} />)}
+    </div>
+    <p id="no-entries" class="muted mt-4" hidden>Nothing matches these filters.</p>
+
+</Layout>
+
+<script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>(".segmented button");
+    const onlyCurrent = document.getElementById("only-current") as HTMLInputElement;
+    const cards = document.querySelectorAll<HTMLElement>(".card");
+    const count = document.getElementById("entry-count")!;
+    const empty = document.getElementById("no-entries")!;
+    let filter = "all";
+
+    function apply() {
+        let shown = 0;
+        cards.forEach(card => {
+            const visible =
+                (filter === "all" || card.dataset.kind === filter) &&
+                (!onlyCurrent.checked || card.dataset.current === "true");
+            card.hidden = !visible;
+            if (visible) shown++;
+        });
+        count.textContent = String(shown);
+        empty.hidden = shown > 0;
+    }
+
+    buttons.forEach(button => {
+        button.addEventListener("click", () => {
+            filter = button.dataset.filter ?? "all";
+            buttons.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+            apply();
+        });
+    });
+    onlyCurrent.addEventListener("change", apply);
+</script>

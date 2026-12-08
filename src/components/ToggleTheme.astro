@@ -1,0 +1,45 @@
+---
+import Moon from "./Moon.astro";
+import Sun from "./Sun.astro";
+---
+
+<button type="button" toggle-mode aria-label="Toggle color theme">
+    <div class="flex toggle flex-col">
+        <Sun />
+        <Moon />
+    </div>
+</button>
+
+<script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[toggle-mode]');
+
+    buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const current = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+            const next = current === 'light' ? 'dark' : 'light';
+            document.documentElement.dataset.theme = next;
+            try {
+                localStorage.setItem('theme', next);
+            } catch {}
+        });
+    });
+</script>
+
+<style>
+    .toggle {
+        transform: translateY(var(--toggle-button-shift));
+    }
+    button {
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+        padding: 0;
+        line-height: 0;
+        height: 24px;
+        overflow: hidden;
+    }
+    button:focus-visible {
+        outline: 2px solid var(--pa-color);
+        outline-offset: 2px;
+    }
+</style>

@@ -1,0 +1,72 @@
+---
+export type Kind = "work" | "projects" | "education";
+
+export interface Props {
+    kind: Kind;
+    title: string;
+    org?: string;
+    org_url?: string;
+    href?: string;
+    meta?: string;
+    date: string;
+    note?: string;
+    bullets?: string[];
+    stack?: string[];
+    badge?: string;
+    current?: boolean;
+}
+
+const {
+    kind,
+    title,
+    org,
+    org_url,
+    href,
+    meta,
+    date,
+    note,
+    bullets = [],
+    stack = [],
+    badge,
+    current = false,
+} = Astro.props;
+
+const heading = org ?? title;
+const subtitle = [org ? title : undefined, meta].filter(Boolean).join(" · ");
+const label = badge ?? (kind === "projects" ? undefined : kind);
+---
+
+<article class="card" data-kind={kind} data-current={current ? "true" : "false"}>
+    <div class="card-head">
+        <div class="flex items-center gap-2 flex-wrap">
+            <h2 class="card-title">
+                {org && org_url ? (
+                    <a href={org_url} target="_blank" rel="noopener noreferrer">{heading}</a>
+                ) : (
+                    heading
+                )}
+            </h2>
+            {current ? (
+                <span class="badge badge-current">current</span>
+            ) : label && (
+                <span class="badge">{label}</span>
+            )}
+        </div>
+        <span class="card-date">{date}</span>
+    </div>
+    {subtitle && <p class="card-sub">{subtitle}</p>}
+    {note && <p class="card-note">{note}</p>}
+    {bullets.length > 0 && (
+        <ul class="card-bullets">
+            {bullets.map(bullet => <li set:html={bullet} />)}
+        </ul>
+    )}
+    {stack.length > 0 && (
+        <ul class="tags">
+            {stack.map(tech => <li>{tech}</li>)}
+        </ul>
+    )}
+    {href && (
+        <a class="card-link" href={href} target="_blank" rel="noopener noreferrer">Visit project &#x2197;</a>
+    )}
+</article>
