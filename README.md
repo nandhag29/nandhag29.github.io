@@ -3,15 +3,6 @@
 Personal site for Nandha Gopikannan, built with [Astro](https://astro.build) and
 [Tailwind CSS](https://tailwindcss.com), deployed to GitHub Pages.
 
-The design is modelled on the **March 2025** version of
-[jonasiw.nl](https://github.com/jonasiwnl/jonasiw.nl) (commit `8215e47`) — the
-grey light/dark theme with a header nav and a sun/moon toggle. Not the original
-dark-navy design, and not the later cream/Lora one.
-
-Typography uses [Akt](https://fonts.google.com/specimen/Akt) by Dmitry Grenev, a
-variable sans (weight axis 100–900) under the SIL Open Font License, self-hosted
-from `public/font/`.
-
 ## 🧞 Commands
 
 All commands are run from the root of the project, from a terminal:
