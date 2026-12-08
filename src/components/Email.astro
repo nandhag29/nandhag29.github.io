@@ -1,0 +1,24 @@
+---
+export interface Props {
+    class?: string;
+    label?: string;
+}
+
+const { class: className, label } = Astro.props;
+const user = "6202gahdnan";
+const domain = "moc.liamg";
+---
+
+<a class:list={["js-email", className]} data-u={user} data-d={domain} aria-label={label} href="#">
+    {label ? <slot /> : <span class="js-email-text">nandhag2026 [at] gmail [dot] com</span>}
+</a>
+
+<script>
+    const rev = (s: string) => s.split("").reverse().join("");
+    document.querySelectorAll<HTMLAnchorElement>("a.js-email").forEach(a => {
+        const address = `${rev(a.dataset.u ?? "")}@${rev(a.dataset.d ?? "")}`;
+        a.href = `mailto:${address}`;
+        const text = a.querySelector(".js-email-text");
+        if (text) text.textContent = address;
+    });
+</script>
