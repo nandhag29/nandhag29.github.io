@@ -1,33 +1,116 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import UnitList from "../../components/UnitList.astro";
+import { getPlayer, groupTroops, fmt, PROFILE_URL } from "../../lib/coc";
 import "../../styles/index.css";
 
-interface Game {
-    name: string;
-    note?: string;
-}
+const player = await getPlayer();
 
-const games: Game[] = [];
+const roles: Record<string, string> = {
+    member: "Member",
+    admin: "Elder",
+    coLeader: "Co-Leader",
+    leader: "Leader",
+};
+
+const groups = player ? groupTroops(player.troops) : null;
+const homeHeroes = player?.heroes.filter(h => h.village === "home") ?? [];
+const builderUnits = player
+    ? [...player.heroes.filter(h => h.village === "builderBase"), ...groups!.builder]
+    : [];
+const achievements = player?.achievements ?? [];
+const stars = achievements.reduce((sum, a) => sum + a.stars, 0);
+const updated = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+
+const stats = player
+    ? [
+          { label: "Trophies", value: fmt(player.trophies) },
+          { label: "Best Trophies", value: fmt(player.bestTrophies) },
+          { label: "War Stars", value: fmt(player.warStars) },
+          { label: "Capital Gold", value: fmt(player.clanCapitalContributions) },
+      ]
+    : [];
+
+const builderNote = player
+    ? `Builder Hall ${player.builderHallLevel ?? "—"} · ${fmt(player.builderBaseTrophies)} trophies (best ${fmt(player.bestBuilderBaseTrophies)})${player.builderBaseLeague ? ` · ${player.builderBaseLeague.name}` : ""}`
+    : "";
 ---
 
 <Layout title="Nandha Gopikannan | Games">
     <a class="back-link" href="/life">&larr; Life</a>
-    <h1 class="page-title mt-3 mb-6">Games</h1>
+    <h1 class="page-title mt-3 mb-2">Games</h1>
+    <p class="mb-8">My Clash of Clans account.</p>
 
-    {games.length === 0 ? (
-        <p class="muted">Nothing here yet - come back later!</p>
+    {!player ? (
+        <p class="muted">
+            Stats are unavailable right now. <a href={PROFILE_URL} target="_blank" rel="noopener noreferrer">View my profile in game &#x2197;</a>
+        </p>
     ) : (
-        <ul class="rows">
-            {games.map(game => (
-                <li>
-                    <div class="row">
-                        <span class="row-text">
-                            <span class="row-title">{game.name}</span>
-                            {game.note && <span class="row-note">{game.note}</span>}
-                        </span>
-                    </div>
-                </li>
-            ))}
-        </ul>
+        <div class="card coc-card">
+            <div class="coc-profile">
+                {player.leagueTier?.iconUrls?.small && (
+                    <img class="coc-league" src={player.leagueTier.iconUrls.small} alt="" width="64" height="64" />
+                )}
+                <div class="coc-profile-text">
+                    <h2 class="card-title">
+                        {player.name} <span class="muted coc-tag">{player.tag}</span>
+                    </h2>
+                    <p>Town Hall {player.townHallLevel} · XP Level {player.expLevel}</p>
+                    {player.leagueTier && <p class="card-note">{player.leagueTier.name}</p>}
+                    {player.clan && (
+                        <p class="coc-clan">
+                            <img src={player.clan.badgeUrls.small} alt="" width="22" height="22" />
+                            <span>
+                                {player.clan.name} · {roles[player.role ?? ""] ?? player.role} · Clan Level {player.clan.clanLevel}
+                            </span>
+                        </p>
+                    )}
+                </div>
+            </div>
+
+            <ul class="coc-stats">
+                {stats.map(s => (
+                    <li>
+                        <span class="stat-label">{s.label}</span>
+                        <span class="stat-value">{s.value}</span>
+                    </li>
+                ))}
+            </ul>
+
+            <div class="dropdowns">
+                <UnitList title="Heroes" units={homeHeroes} />
+                <UnitList title="Hero Equipment" units={player.heroEquipment} />
+                <UnitList title="Pets" units={groups!.pets} />
+                <UnitList title="Troops" units={groups!.troops} />
+                <UnitList title="Siege Machines" units={groups!.siege} />
+                <UnitList title="Spells" units={player.spells.filter(s => s.village === "home")} />
+                <UnitList title="Builder Base" units={builderUnits} note={builderNote} />
+                {achievements.length > 0 && (
+                    <details class="dropdown">
+                        <summary>
+                            <span class="dropdown-title">Achievements</span>
+                            <span class="dropdown-count">{stars}/{achievements.length * 3} stars</span>
+                        </summary>
+                        <ul class="level-list">
+                            {achievements.map(a => (
+                                <li class:list={{ maxed: a.stars === 3 }}>
+                                    <span class="level-row">
+                                        <span class="level-name">{a.name}</span>
+                                        <span class="achievement-stars" aria-label={`${a.stars} of 3 stars`}>
+                                            {"★".repeat(a.stars)}<span class="muted">{"★".repeat(3 - a.stars)}</span>
+                                        </span>
+                                    </span>
+                                    <span class="level-note">{a.completionInfo ?? a.info}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </details>
+                )}
+            </div>
+
+            <p class="muted text-sm mt-4">
+                Updated {updated} · <a href={PROFILE_URL} target="_blank" rel="noopener noreferrer">View in game &#x2197;</a>
+            </p>
+        </div>
     )}
 </Layout>

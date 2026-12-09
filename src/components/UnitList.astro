@@ -1,0 +1,38 @@
+---
+import type { Hero, Unit } from "../lib/coc";
+
+export interface Props {
+    title: string;
+    units: (Unit | Hero)[];
+    note?: string;
+}
+
+const { title, units, note } = Astro.props;
+const maxed = units.filter(u => u.level >= u.maxLevel).length;
+---
+
+{units.length > 0 && (
+    <details class="dropdown">
+        <summary>
+            <span class="dropdown-title">{title}</span>
+            <span class="dropdown-count">{maxed}/{units.length} maxed</span>
+        </summary>
+        {note && <p class="dropdown-note">{note}</p>}
+        <ul class="level-list">
+            {units.map(u => {
+                const equipment = "equipment" in u ? u.equipment ?? [] : [];
+                return (
+                    <li class:list={{ maxed: u.level >= u.maxLevel }}>
+                        <span class="level-row">
+                            <span class="level-name">{u.name}</span>
+                            <span class="level-value">{u.level}<span class="muted">/{u.maxLevel}</span></span>
+                        </span>
+                        {equipment.length > 0 && (
+                            <span class="level-note">{equipment.map(e => e.name).join(" · ")}</span>
+                        )}
+                    </li>
+                );
+            })}
+        </ul>
+    </details>
+)}
