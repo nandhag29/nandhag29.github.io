@@ -1,33 +1,186 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import UnitGrid from "../../components/UnitGrid.astro";
+import { getPlayer, groupTroops, fmt, PROFILE_URL } from "../../lib/coc";
 import "../../styles/index.css";
 
-interface Game {
-    name: string;
-    note?: string;
-}
+const player = await getPlayer();
 
-const games: Game[] = [];
+const roles: Record<string, string> = {
+    member: "Member",
+    admin: "Elder",
+    coLeader: "Co-Leader",
+    leader: "Leader",
+};
+
+const groups = player ? groupTroops(player.troops) : null;
+const homeHeroes = player?.heroes.filter(h => h.village === "home") ?? [];
+const builderHeroes = player?.heroes.filter(h => h.village === "builderBase") ?? [];
+const achievements = player?.achievements ?? [];
+const stars = achievements.reduce((sum, a) => sum + a.stars, 0);
+const updated = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+
+const homeStats = player
+    ? [
+          { label: "Trophies", value: fmt(player.trophies) },
+          { label: "Best Trophies", value: fmt(player.bestTrophies) },
+          { label: "War Stars", value: fmt(player.warStars) },
+          { label: "Attack Wins", value: fmt(player.attackWins), hint: "This season" },
+          { label: "Defense Wins", value: fmt(player.defenseWins), hint: "This season" },
+          { label: "Donations", value: fmt(player.donations), hint: "This season" },
+          { label: "Received", value: fmt(player.donationsReceived), hint: "This season" },
+          { label: "Capital Gold", value: fmt(player.clanCapitalContributions), hint: "Contributed" },
+          { label: "War Preference", value: player.warPreference === "in" ? "Opted in" : "Opted out" },
+      ]
+    : [];
+
+const builderStats = player
+    ? [
+          { label: "Builder Hall", value: String(player.builderHallLevel ?? "—") },
+          { label: "Trophies", value: fmt(player.builderBaseTrophies) },
+          { label: "Best Trophies", value: fmt(player.bestBuilderBaseTrophies) },
+          { label: "League", value: player.builderBaseLeague?.name ?? "—" },
+      ]
+    : [];
 ---
 
 <Layout title="Nandha Gopikannan | Games">
     <a class="back-link" href="/life">&larr; Life</a>
-    <h1 class="page-title mt-3 mb-6">Games</h1>
+    <h1 class="page-title mt-3 mb-2">Games</h1>
+    <p class="mb-8">My Clash of Clans account, pulled from the official API.</p>
 
-    {games.length === 0 ? (
-        <p class="muted">Nothing here yet - come back later!</p>
+    {!player ? (
+        <p class="muted">
+            Stats are unavailable right now. <a href={PROFILE_URL} target="_blank" rel="noopener noreferrer">View my profile in game &#x2197;</a>
+        </p>
     ) : (
-        <ul class="rows">
-            {games.map(game => (
-                <li>
-                    <div class="row">
-                        <span class="row-text">
-                            <span class="row-title">{game.name}</span>
-                            {game.note && <span class="row-note">{game.note}</span>}
-                        </span>
-                    </div>
-                </li>
-            ))}
-        </ul>
+        <div class="coc">
+            <div class="card coc-profile">
+                {player.leagueTier?.iconUrls?.small && (
+                    <img class="coc-league" src={player.leagueTier.iconUrls.small} alt="" width="64" height="64" />
+                )}
+                <div class="coc-profile-text">
+                    <h2 class="card-title">
+                        {player.name} <span class="muted coc-tag">{player.tag}</span>
+                    </h2>
+                    <p>Town Hall {player.townHallLevel} · XP Level {player.expLevel}</p>
+                    {player.leagueTier && <p class="card-note">{player.leagueTier.name}</p>}
+                    {player.clan && (
+                        <p class="coc-clan">
+                            <img src={player.clan.badgeUrls.small} alt="" width="22" height="22" />
+                            <span>
+                                {player.clan.name} · {roles[player.role ?? ""] ?? player.role} · Clan Level {player.clan.clanLevel}
+                            </span>
+                        </p>
+                    )}
+                    {player.labels && player.labels.length > 0 && (
+                        <ul class="coc-labels">
+                            {player.labels.map(l => (
+                                <li>
+                                    <img src={l.iconUrls.small} alt="" width="18" height="18" />
+                                    {l.name}
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
+            </div>
+
+            <ul class="stat-grid">
+                {homeStats.map(s => (
+                    <li class="stat">
+                        <span class="stat-label">{s.label}</span>
+                        <span class="stat-value">{s.value}</span>
+                        {s.hint && <span class="stat-hint">{s.hint}</span>}
+                    </li>
+                ))}
+            </ul>
+
+            {homeHeroes.length > 0 && (
+                <section class="coc-section">
+                    <h2 class="section-title">
+                        Heroes
+                        <span class="section-count">{homeHeroes.filter(h => h.level >= h.maxLevel).length}/{homeHeroes.length} maxed</span>
+                    </h2>
+                    <ul class="hero-list">
+                        {homeHeroes.map(h => {
+                            const pct = Math.min(100, Math.round((h.level / h.maxLevel) * 100));
+                            return (
+                                <li class:list={["unit", { maxed: h.level >= h.maxLevel }]}>
+                                    <div class="unit-head">
+                                        <span class="unit-name">{h.name}</span>
+                                        <span class="unit-level">{h.level}<span class="muted">/{h.maxLevel}</span></span>
+                                    </div>
+                                    <span class="bar" aria-hidden="true"><span style={`width: ${pct}%`}></span></span>
+                                    {h.equipment && h.equipment.length > 0 && (
+                                        <span class="hero-equipment">
+                                            Equipped: {h.equipment.map(e => `${e.name} (${e.level})`).join(", ")}
+                                        </span>
+                                    )}
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </section>
+            )}
+
+            <UnitGrid title="Hero Equipment" units={player.heroEquipment} />
+            <UnitGrid title="Pets" units={groups!.pets} />
+            <UnitGrid title="Troops" units={groups!.troops} />
+            <UnitGrid title="Siege Machines" units={groups!.siege} />
+            <UnitGrid title="Spells" units={player.spells.filter(s => s.village === "home")} />
+
+            {groups!.superTroops.length > 0 && (
+                <section class="coc-section">
+                    <h2 class="section-title">Super Troops</h2>
+                    <ul class="tags">
+                        {groups!.superTroops.map(name => <li>{name}</li>)}
+                    </ul>
+                </section>
+            )}
+
+            <section class="coc-section">
+                <h2 class="section-title">Builder Base</h2>
+                <ul class="stat-grid">
+                    {builderStats.map(s => (
+                        <li class="stat">
+                            <span class="stat-label">{s.label}</span>
+                            <span class="stat-value">{s.value}</span>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+            <UnitGrid title="Builder Base Heroes" units={builderHeroes} />
+            <UnitGrid title="Builder Base Troops" units={groups!.builder} />
+
+            {achievements.length > 0 && (
+                <section class="coc-section">
+                    <h2 class="section-title">
+                        Achievements
+                        <span class="section-count">{stars}/{achievements.length * 3} stars</span>
+                    </h2>
+                    <details class="coc-achievements">
+                        <summary>Show all {achievements.length}</summary>
+                        <ul>
+                            {achievements.map(a => (
+                                <li>
+                                    <div class="unit-head">
+                                        <span class="unit-name">{a.name}</span>
+                                        <span class="achievement-stars" aria-label={`${a.stars} of 3 stars`}>
+                                            {"★".repeat(a.stars)}<span class="muted">{"★".repeat(3 - a.stars)}</span>
+                                        </span>
+                                    </div>
+                                    <span class="stat-hint">{a.completionInfo ?? a.info}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </details>
+                </section>
+            )}
+
+            <p class="muted text-sm mt-10">
+                Updated {updated} · <a href={PROFILE_URL} target="_blank" rel="noopener noreferrer">View in game &#x2197;</a>
+            </p>
+        </div>
     )}
 </Layout>
