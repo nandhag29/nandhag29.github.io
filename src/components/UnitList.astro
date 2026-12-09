@@ -4,9 +4,10 @@ import type { Hero, Unit } from "../lib/coc";
 export interface Props {
     title: string;
     units: (Unit | Hero)[];
+    note?: string;
 }
 
-const { title, units } = Astro.props;
+const { title, units, note } = Astro.props;
 const maxed = units.filter(u => u.level >= u.maxLevel).length;
 ---
 
@@ -16,6 +17,7 @@ const maxed = units.filter(u => u.level >= u.maxLevel).length;
             <span class="dropdown-title">{title}</span>
             <span class="dropdown-count">{maxed}/{units.length} maxed</span>
         </summary>
+        {note && <p class="dropdown-note">{note}</p>}
         <ul class="level-list">
             {units.map(u => {
                 const equipment = "equipment" in u ? u.equipment ?? [] : [];

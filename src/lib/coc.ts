@@ -4,6 +4,8 @@ export const PLAYER_TAG = "#8YV2VUJLR";
 export const PROFILE_URL = `https://link.clashofclans.com/en?action=OpenPlayerProfile&playerTag=${PLAYER_TAG.slice(1)}`;
 
 const API_BASE = "https://cocproxy.royaleapi.dev/v1";
+const ATTEMPTS = 5;
+const TIMEOUT_MS = 8000;
 
 export interface Unit {
     name: string;
@@ -67,19 +69,23 @@ export async function getPlayer(): Promise<Player | null> {
         console.warn("[coc] COC_API_TOKEN not set; Games page will show the profile link only.");
         return null;
     }
-    try {
-        const res = await fetch(`${API_BASE}/players/${encodeURIComponent(PLAYER_TAG)}`, {
-            headers: { Authorization: `Bearer ${token}` },
-        });
-        if (!res.ok) {
-            console.warn(`[coc] API returned ${res.status}; Games page will show the profile link only.`);
-            return null;
+    const url = `${API_BASE}/players/${encodeURIComponent(PLAYER_TAG)}`;
+    for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
+        try {
+            const res = await fetch(url, {
+                headers: { Authorization: `Bearer ${token}` },
+                signal: AbortSignal.timeout(TIMEOUT_MS),
+            });
+            if (res.ok) return (await res.json()) as Player;
+            console.warn(`[coc] attempt ${attempt}: API returned ${res.status}`);
+            if (res.status === 403 || res.status === 404) break;
+        } catch (err) {
+            console.warn(`[coc] attempt ${attempt}: request failed (${(err as Error).name})`);
         }
-        return (await res.json()) as Player;
-    } catch (err) {
-        console.warn("[coc] API request failed; Games page will show the profile link only.", err);
-        return null;
+        if (attempt < ATTEMPTS) await new Promise(r => setTimeout(r, 2000));
     }
+    console.warn("[coc] giving up; Games page will show the profile link only.");
+    return null;
 }
 
 const SIEGE = new Set([
@@ -100,7 +106,6 @@ export function groupTroops(troops: Unit[]) {
         troops: home.filter(t => !SIEGE.has(t.name) && !PETS.has(t.name) && !isSuper(t.name)),
         siege: home.filter(t => SIEGE.has(t.name)),
         pets: home.filter(t => PETS.has(t.name)),
-        superTroops: home.filter(t => isSuper(t.name)).map(t => t.name),
         builder: troops.filter(t => t.village === "builderBase"),
     };
 }
