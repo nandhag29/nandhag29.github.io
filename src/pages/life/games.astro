@@ -1,6 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import UnitGrid from "../../components/UnitGrid.astro";
+import UnitList from "../../components/UnitList.astro";
 import { getPlayer, groupTroops, fmt, PROFILE_URL } from "../../lib/coc";
 import "../../styles/index.css";
 
@@ -25,12 +25,7 @@ const homeStats = player
           { label: "Trophies", value: fmt(player.trophies) },
           { label: "Best Trophies", value: fmt(player.bestTrophies) },
           { label: "War Stars", value: fmt(player.warStars) },
-          { label: "Attack Wins", value: fmt(player.attackWins), hint: "This season" },
-          { label: "Defense Wins", value: fmt(player.defenseWins), hint: "This season" },
-          { label: "Donations", value: fmt(player.donations), hint: "This season" },
-          { label: "Received", value: fmt(player.donationsReceived), hint: "This season" },
           { label: "Capital Gold", value: fmt(player.clanCapitalContributions), hint: "Contributed" },
-          { label: "War Preference", value: player.warPreference === "in" ? "Opted in" : "Opted out" },
       ]
     : [];
 
@@ -96,48 +91,30 @@ const builderStats = player
                 ))}
             </ul>
 
-            {homeHeroes.length > 0 && (
-                <section class="coc-section">
-                    <h2 class="section-title">
-                        Heroes
-                        <span class="section-count">{homeHeroes.filter(h => h.level >= h.maxLevel).length}/{homeHeroes.length} maxed</span>
-                    </h2>
-                    <ul class="hero-list">
-                        {homeHeroes.map(h => {
-                            const pct = Math.min(100, Math.round((h.level / h.maxLevel) * 100));
-                            return (
-                                <li class:list={["unit", { maxed: h.level >= h.maxLevel }]}>
-                                    <div class="unit-head">
-                                        <span class="unit-name">{h.name}</span>
-                                        <span class="unit-level">{h.level}<span class="muted">/{h.maxLevel}</span></span>
-                                    </div>
-                                    <span class="bar" aria-hidden="true"><span style={`width: ${pct}%`}></span></span>
-                                    {h.equipment && h.equipment.length > 0 && (
-                                        <span class="hero-equipment">
-                                            Equipped: {h.equipment.map(e => `${e.name} (${e.level})`).join(", ")}
-                                        </span>
-                                    )}
-                                </li>
-                            );
-                        })}
-                    </ul>
-                </section>
-            )}
-
-            <UnitGrid title="Hero Equipment" units={player.heroEquipment} />
-            <UnitGrid title="Pets" units={groups!.pets} />
-            <UnitGrid title="Troops" units={groups!.troops} />
-            <UnitGrid title="Siege Machines" units={groups!.siege} />
-            <UnitGrid title="Spells" units={player.spells.filter(s => s.village === "home")} />
-
-            {groups!.superTroops.length > 0 && (
-                <section class="coc-section">
-                    <h2 class="section-title">Super Troops</h2>
-                    <ul class="tags">
-                        {groups!.superTroops.map(name => <li>{name}</li>)}
-                    </ul>
-                </section>
-            )}
+            <section class="coc-section">
+                <h2 class="section-title">Home Village</h2>
+                <div class="dropdowns">
+                    <UnitList title="Heroes" units={homeHeroes} />
+                    <UnitList title="Hero Equipment" units={player.heroEquipment} />
+                    <UnitList title="Pets" units={groups!.pets} />
+                    <UnitList title="Troops" units={groups!.troops} />
+                    <UnitList title="Siege Machines" units={groups!.siege} />
+                    <UnitList title="Spells" units={player.spells.filter(s => s.village === "home")} />
+                    {groups!.superTroops.length > 0 && (
+                        <details class="dropdown">
+                            <summary>
+                                <span class="dropdown-title">Super Troops</span>
+                                <span class="dropdown-count">{groups!.superTroops.length} available</span>
+                            </summary>
+                            <ul class="level-list">
+                                {groups!.superTroops.map(name => (
+                                    <li><span class="level-row"><span class="level-name">{name}</span></span></li>
+                                ))}
+                            </ul>
+                        </details>
+                    )}
+                </div>
+            </section>
 
             <section class="coc-section">
                 <h2 class="section-title">Builder Base</h2>
@@ -149,32 +126,36 @@ const builderStats = player
                         </li>
                     ))}
                 </ul>
+                <div class="dropdowns mt-4">
+                    <UnitList title="Heroes" units={builderHeroes} />
+                    <UnitList title="Troops" units={groups!.builder} />
+                </div>
             </section>
-            <UnitGrid title="Builder Base Heroes" units={builderHeroes} />
-            <UnitGrid title="Builder Base Troops" units={groups!.builder} />
 
             {achievements.length > 0 && (
                 <section class="coc-section">
-                    <h2 class="section-title">
-                        Achievements
-                        <span class="section-count">{stars}/{achievements.length * 3} stars</span>
-                    </h2>
-                    <details class="coc-achievements">
-                        <summary>Show all {achievements.length}</summary>
-                        <ul>
+                    <h2 class="section-title">Achievements</h2>
+                    <div class="dropdowns">
+                    <details class="dropdown">
+                        <summary>
+                            <span class="dropdown-title">All achievements</span>
+                            <span class="dropdown-count">{stars}/{achievements.length * 3} stars</span>
+                        </summary>
+                        <ul class="level-list">
                             {achievements.map(a => (
-                                <li>
-                                    <div class="unit-head">
-                                        <span class="unit-name">{a.name}</span>
+                                <li class:list={{ maxed: a.stars === 3 }}>
+                                    <span class="level-row">
+                                        <span class="level-name">{a.name}</span>
                                         <span class="achievement-stars" aria-label={`${a.stars} of 3 stars`}>
                                             {"★".repeat(a.stars)}<span class="muted">{"★".repeat(3 - a.stars)}</span>
                                         </span>
-                                    </div>
-                                    <span class="stat-hint">{a.completionInfo ?? a.info}</span>
+                                    </span>
+                                    <span class="level-note">{a.completionInfo ?? a.info}</span>
                                 </li>
                             ))}
                         </ul>
                     </details>
+                    </div>
                 </section>
             )}
 

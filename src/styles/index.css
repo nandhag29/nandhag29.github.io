@@ -329,7 +329,7 @@ a.row:hover .row-arrow {
 }
 .stat-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 0.6rem;
     list-style: none;
     padding: 0;
@@ -376,88 +376,6 @@ a.row:hover .row-arrow {
     font-weight: 400;
     color: var(--muted-color);
 }
-.unit-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-    gap: 0.5rem;
-    list-style: none;
-    padding: 0;
-}
-.hero-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 0.5rem;
-    list-style: none;
-    padding: 0;
-}
-.unit {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: 0.5rem 0.7rem;
-}
-.unit-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.5rem;
-}
-.unit-name {
-    font-size: 0.875rem;
-    color: var(--h2-color);
-    line-height: 1.35;
-}
-.unit-level {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--h2-color);
-    white-space: nowrap;
-}
-.unit.maxed .unit-level {
-    color: var(--current-color);
-}
-.bar {
-    display: block;
-    height: 4px;
-    border-radius: 999px;
-    background: var(--border-color);
-    overflow: hidden;
-}
-.bar > span {
-    display: block;
-    height: 100%;
-    border-radius: inherit;
-    background: var(--p-color);
-}
-.unit.maxed .bar > span {
-    background: var(--current-color);
-}
-.hero-equipment {
-    font-size: 0.75rem;
-    color: var(--muted-color);
-    line-height: 1.4;
-}
-.coc-achievements summary {
-    cursor: pointer;
-    font-size: 0.875rem;
-    color: var(--pa-color);
-}
-.coc-achievements ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 0.5rem 1.25rem;
-    list-style: none;
-    padding: 0;
-    margin-top: 0.75rem;
-}
-.coc-achievements li {
-    display: flex;
-    flex-direction: column;
-    padding-bottom: 0.4rem;
-    border-bottom: 1px solid var(--border-color);
-}
 .achievement-stars {
     color: #e0a526;
     font-size: 0.8rem;
@@ -474,4 +392,77 @@ a.row:hover .row-arrow {
         width: 44px;
         height: 44px;
     }
+}
+.dropdowns {
+    border-top: 1px solid var(--border-color);
+}
+.dropdown {
+    border-bottom: 1px solid var(--border-color);
+}
+.dropdown summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    cursor: pointer;
+    list-style: none;
+}
+.dropdown summary::-webkit-details-marker {
+    display: none;
+}
+.dropdown summary::before {
+    content: "›";
+    display: inline-block;
+    width: 1rem;
+    color: var(--muted-color);
+    transition: transform 0.2s ease;
+}
+.dropdown[open] summary::before {
+    transform: rotate(90deg);
+}
+.dropdown-title {
+    flex: 1;
+    color: var(--h2-color);
+    font-weight: 500;
+}
+.dropdown-count {
+    font-size: 0.8rem;
+    color: var(--muted-color);
+    white-space: nowrap;
+}
+.level-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.15rem 2rem;
+    list-style: none;
+    padding: 0 0 0.9rem 1rem;
+}
+.level-list li {
+    display: flex;
+    flex-direction: column;
+    padding: 0.2rem 0;
+}
+.level-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+}
+.level-name {
+    font-size: 0.875rem;
+}
+.level-value {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--h2-color);
+    white-space: nowrap;
+}
+.level-list li.maxed .level-value {
+    color: var(--current-color);
+}
+.level-note {
+    font-size: 0.75rem;
+    color: var(--muted-color);
+    line-height: 1.4;
 }
