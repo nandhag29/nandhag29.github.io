@@ -429,3 +429,10 @@ a.row:hover .row-arrow {
         height: 44px;
     }
 }
+.subhead {
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted-color);
+    margin-bottom: 0.5rem;
+}

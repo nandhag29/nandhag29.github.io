@@ -4,6 +4,13 @@ import UnitList from "../../components/UnitList.astro";
 import { getPlayer, groupTroops, fmt, PROFILE_URL } from "../../lib/coc";
 import "../../styles/index.css";
 
+const playing = [
+    "The Legend of Zelda: Ocarina of Time (Remake)",
+    "Hades",
+];
+
+const collectrUrl = "https://app.getcollectr.com/showcase/profile/@kuro601";
+
 const player = await getPlayer();
 
 const roles: Record<string, string> = {
@@ -38,8 +45,20 @@ const builderNote = player
 
 <Layout title="Nandha Gopikannan | Games">
     <a class="back-link" href="/life">&larr; Life</a>
-    <h1 class="page-title mt-3 mb-2">Games</h1>
-    <p class="mb-8">My Clash of Clans account.</p>
+    <h1 class="page-title mt-3 mb-6">Games</h1>
+
+    {playing.length > 0 && (
+        <section class="mb-10">
+            <h2 class="subhead">Currently Playing</h2>
+            <ul class="rows">
+                {playing.map(game => (
+                    <li><div class="row"><span class="row-title">{game}</span></div></li>
+                ))}
+            </ul>
+        </section>
+    )}
+
+    <h2 class="subhead">Clash of Clans</h2>
 
     {!player ? (
         <p class="muted">
@@ -113,4 +132,12 @@ const builderNote = player
             </p>
         </div>
     )}
+
+    <section class="mt-10">
+        <h2 class="subhead">Pokémon TCG</h2>
+        <article class="card">
+            <h3 class="card-title">My Pokémon card collection</h3>
+            <a class="card-link" href={collectrUrl} target="_blank" rel="noopener noreferrer">View my collection on Collectr &#x2197;</a>
+        </article>
+    </section>
 </Layout>

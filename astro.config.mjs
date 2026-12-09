@@ -3,8 +3,10 @@ import { defineConfig, envField } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  site: "https://nandhag29.github.io",
-  redirects: {},
+  site: "https://nandhag.com",
+  redirects: {
+    "/life/pokemon": "/life/travel",
+  },
 
   env: {
     schema: {
